@@ -16,17 +16,20 @@ pink_pokemons = {"Jigglypuff": {"catch_roll": 2, "attack_power": 1}
 
 def pokemon_encounter():
     random_pokemon = random.randint(0, len(pink_pokemons) - 1)
-
     key, value = list(pink_pokemons.items())[random_pokemon]
-
     print(f"Player landed on {key} {value}")
-
     option = input("1.- Catch Pokemon\n2.- Run Away\n")
-
     if option == "1":
-        print(f"Player caught {key}")
-        return {key: value}      # Return a dictionary
-
+        x = input("Press Enter to roll the dice...")
+        catch_roll = random.randint(1, 6)
+        print(f"Player rolled a {catch_roll}")
+        if catch_roll >= value["catch_roll"]:
+            print(f"Player caught {key}")
+            return {key: value}      # Return a dictionary
+        else:
+            print("Pokemon ran away")
+            input("Press Enter to continue...")
+            return {}
     print("Player ran away")
     input("Press Enter to continue...")
     return {}
